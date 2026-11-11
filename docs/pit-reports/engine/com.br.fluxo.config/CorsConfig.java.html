@@ -50,7 +50,7 @@
 <tr><td class="status status-detectado">KILLED</td><td>CorsConfig</td><td><code>corsFilter</code></td><td class="numero"><a href="#org.pitest.mutationtest.report.html.SourceFile_21">21</a></td><td><code>VOID_METHOD_CALLS</code></td><td class="descricao">removed call to org/springframework/web/cors/CorsConfiguration::addAllowedOrigin</td><td>CorsConfigTest.deveAdicionarCabecalhosCorsEmRequisicaoSimplesDoFrontend</td></tr>
 <tr><td class="status status-detectado">KILLED</td><td>CorsConfig</td><td><code>corsFilter</code></td><td class="numero"><a href="#org.pitest.mutationtest.report.html.SourceFile_22">22</a></td><td><code>VOID_METHOD_CALLS</code></td><td class="descricao">removed call to org/springframework/web/cors/CorsConfiguration::addAllowedHeader</td><td>CorsConfigTest.deveLiberarPreflightDoFrontendParaQualquerMetodoECabecalho</td></tr>
 <tr><td class="status status-detectado">KILLED</td><td>CorsConfig</td><td><code>corsFilter</code></td><td class="numero"><a href="#org.pitest.mutationtest.report.html.SourceFile_23">23</a></td><td><code>VOID_METHOD_CALLS</code></td><td class="descricao">removed call to org/springframework/web/cors/CorsConfiguration::addAllowedMethod</td><td>CorsConfigTest.deveLiberarPreflightDoFrontendParaQualquerMetodoECabecalho</td></tr>
-<tr><td class="status status-detectado">KILLED</td><td>CorsConfig</td><td><code>corsFilter</code></td><td class="numero"><a href="#org.pitest.mutationtest.report.html.SourceFile_25">25</a></td><td><code>VOID_METHOD_CALLS</code></td><td class="descricao">removed call to org/springframework/web/cors/UrlBasedCorsConfigurationSource::registerCorsConfiguration</td><td>CorsConfigTest.deveAdicionarCabecalhosCorsEmRequisicaoSimplesDoFrontend</td></tr>
+<tr><td class="status status-detectado">KILLED</td><td>CorsConfig</td><td><code>corsFilter</code></td><td class="numero"><a href="#org.pitest.mutationtest.report.html.SourceFile_25">25</a></td><td><code>VOID_METHOD_CALLS</code></td><td class="descricao">removed call to org/springframework/web/cors/UrlBasedCorsConfigurationSource::registerCorsConfiguration</td><td>CorsConfigTest.deveRejeitarOrigemNaoLiberada</td></tr>
 <tr><td class="status status-detectado">KILLED</td><td>CorsConfig</td><td><code>corsFilter</code></td><td class="numero"><a href="#org.pitest.mutationtest.report.html.SourceFile_26">26</a></td><td><code>CONSTRUCTOR_CALLS</code></td><td class="descricao">removed call to org/springframework/web/filter/CorsFilter::&lt;init&gt;</td><td>CorsConfigTest.deveCriarFiltro</td></tr>
 <tr><td class="status status-detectado">KILLED</td><td>CorsConfig</td><td><code>corsFilter</code></td><td class="numero"><a href="#org.pitest.mutationtest.report.html.SourceFile_26">26</a></td><td><code>NULL_RETURNS</code></td><td class="descricao">replaced return value with null for com/br/fluxo/config/CorsConfig::corsFilter</td><td>CorsConfigTest.deveCriarFiltro</td></tr>
 </tbody></table></div>
@@ -598,7 +598,7 @@
 
 <a name='grouporg.pitest.mutationtest.report.html.SourceFile_25'/> 
 
-<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>corsFilter<br/><b>Killed by : </b>com.br.fluxo.config.CorsConfigTest.[engine:junit-jupiter]/[class:com.br.fluxo.config.CorsConfigTest]/[method:deveAdicionarCabecalhosCorsEmRequisicaoSimplesDoFrontend()]</span></span> removed call to org/springframework/web/cors/UrlBasedCorsConfigurationSource::registerCorsConfiguration &rarr; KILLED</span>
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>corsFilter<br/><b>Killed by : </b>com.br.fluxo.config.CorsConfigTest.[engine:junit-jupiter]/[class:com.br.fluxo.config.CorsConfigTest]/[method:deveRejeitarOrigemNaoLiberada()]</span></span> removed call to org/springframework/web/cors/UrlBasedCorsConfigurationSource::registerCorsConfiguration &rarr; KILLED</span>
 </div> 
 </td>
 </tr>
@@ -678,7 +678,7 @@
 
 <h2>Tests examined</h2>
 <ul>
-<li>com.br.fluxo.config.CorsConfigTest.[engine:junit-jupiter]/[class:com.br.fluxo.config.CorsConfigTest]/[method:deveCriarFiltro()] (0 ms)</li><li>com.br.fluxo.config.CorsConfigTest.[engine:junit-jupiter]/[class:com.br.fluxo.config.CorsConfigTest]/[method:deveAdicionarCabecalhosCorsEmRequisicaoSimplesDoFrontend()] (0 ms)</li><li>com.br.fluxo.config.CorsConfigTest.[engine:junit-jupiter]/[class:com.br.fluxo.config.CorsConfigTest]/[method:deveRejeitarOrigemNaoLiberada()] (2 ms)</li><li>com.br.fluxo.config.CorsConfigTest.[engine:junit-jupiter]/[class:com.br.fluxo.config.CorsConfigTest]/[method:deveLiberarPreflightDoFrontendParaQualquerMetodoECabecalho()] (57 ms)</li>
+<li>com.br.fluxo.config.CorsConfigTest.[engine:junit-jupiter]/[class:com.br.fluxo.config.CorsConfigTest]/[method:deveCriarFiltro()] (0 ms)</li><li>com.br.fluxo.config.CorsConfigTest.[engine:junit-jupiter]/[class:com.br.fluxo.config.CorsConfigTest]/[method:deveRejeitarOrigemNaoLiberada()] (2 ms)</li><li>com.br.fluxo.config.CorsConfigTest.[engine:junit-jupiter]/[class:com.br.fluxo.config.CorsConfigTest]/[method:deveAdicionarCabecalhosCorsEmRequisicaoSimplesDoFrontend()] (1 ms)</li><li>com.br.fluxo.config.CorsConfigTest.[engine:junit-jupiter]/[class:com.br.fluxo.config.CorsConfigTest]/[method:deveLiberarPreflightDoFrontendParaQualquerMetodoECabecalho()] (66 ms)</li>
 </ul>
 
 <br/>

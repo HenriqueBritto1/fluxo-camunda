@@ -16,7 +16,9 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.mockito.junit.jupiter.MockitoSettings;
 import org.mockito.quality.Strictness;
+import org.springframework.test.util.ReflectionTestUtils;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.doThrow;
@@ -144,6 +146,13 @@ class EnviarNotificacaoWorkerTest {
 
         verifyNoInteractions(notificacaoService);
         verify(servicoTarefa).handleFailure(any(ExternalTask.class), anyString(), anyString(), any(int.class), any(long.class));
+    }
+
+    @Test
+    void deveRetornarVazioAoFormatarDataNula() {
+        String resultado = ReflectionTestUtils.invokeMethod(worker, "formatarDataParaBrasileiro", (Object) null);
+
+        assertThat(resultado).isEmpty();
     }
 
     private ExternalTaskHandler handlerDe(TopicSubscriptionBuilder inscricao) {

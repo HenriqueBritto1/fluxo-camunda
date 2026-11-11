@@ -34,15 +34,15 @@ Um mutante só é contado como equivalente quando há uma justificativa escrita 
 | Módulo | Mutantes | Mortos (inicial) | Escore inicial | Mortos (final) | Escore final |
 |---|---|---|---|---|---|
 | `engine` | 57 | 45 | 78,9% | 57 | 100% |
-| `worker` | 87 | 77 | 88,5% | 86 | 98,9% |
-| **Total** | **144** | **122** | **84,7%** | **143** | **99,3%** |
+| `worker` | 87 | 77 | 88,5% | 87 | 100% |
+| **Total** | **144** | **122** | **84,7%** | **144** | **100%** |
 
 | Escore | Inicial | Final |
 |---|---|---|
-| Escore do Pitest | 122/144 = 84,7% | 143/144 = 99,3% |
-| Escore ajustado (1 equivalente) | 122/143 = 85,3% | 143/143 = **100%** |
+| Escore do Pitest | 122/144 = 84,7% | 144/144 = **100%** |
+| Escore ajustado (nenhum equivalente no fim) | 122/144 = 84,7% | 144/144 = **100%** |
 
-Na execução inicial, os 22 mutantes vivos eram 21 sem cobertura (`NO_COVERAGE`) e 1 sobrevivente (`SURVIVED`). Na execução final, só resta o sobrevivente, que é equivalente.
+Na execução inicial, os 22 mutantes vivos eram 21 sem cobertura (`NO_COVERAGE`) e 1 sobrevivente (`SURVIVED`). Na execução final, todos os 144 mutantes foram mortos. O último sobrevivente foi morto por um teste que chama um método privado por reflexão (Grupo 4).
 
 ### Mutantes por operador (execução final)
 
@@ -125,11 +125,11 @@ O Pitest atribui o mutante `10000` → `10001` à linha 12, mas a constante est�
 | `Application` | 10 | `NON_VOID_METHOD_CALLS` | `removed call to org/springframework/boot/SpringApplication::run` | NO_COVERAGE | KILLED |
 | `ApplicationWorker` | 9 | `NON_VOID_METHOD_CALLS` | `removed call to org/springframework/boot/SpringApplication::run` | NO_COVERAGE | KILLED |
 
-### Grupo 4: mutante equivalente (1 sobrevivente)
+### Grupo 4: mutante equivalente no contexto do programa (1 sobrevivente, depois morto)
 
 | Classe | Linha | Operador | Mutação | Inicial | Final |
 |---|---|---|---|---|---|
-| `EnviarNotificacaoWorker` | 109 | `REMOVE_CONDITIONALS_EQUAL_IF` | `removed conditional - replaced equality check with true` | SURVIVED | SURVIVED |
+| `EnviarNotificacaoWorker` | 109 | `REMOVE_CONDITIONALS_EQUAL_IF` | `removed conditional - replaced equality check with true` | SURVIVED | KILLED |
 
 Código original:
 
@@ -146,22 +146,36 @@ A linha tem duas condições, e o Pitest gera mutantes para cada uma. Por elimin
 | Sempre entra no caso `null` | Toda data vira `""` | Morto |
 | **Nunca entra no caso `null`** | Segue para `isEmpty()` | **Sobrevive** |
 
-**Por que é equivalente:**
+**Por que é equivalente no contexto do programa:**
 
 - **Alcance:** `formatarDataParaBrasileiro` é privado, e o único chamador é a linha 91.
 - **Infecção:** o valor recebido vem de `obterVariavelString`, que troca `null` por `""`, então `dataPadraoIso` nunca é `null`. Com qualquer entrada possível, o código original e o mutante seguem o mesmo caminho.
 - **Propagação:** como não há diferença de estado, nada muda no resultado observável.
 
-**Por que não foi criado um teste:** matar este mutante exigiria chamar o método privado com `null` por reflexão, uma situação que não ocorre em produção. O teste ficaria acoplado à implementação e não testaria nenhum comportamento real.
+**Teste que mata o mutante:** isolado, o método se comporta de forma diferente. Com `null`, o original retorna `""` e o mutante lança `NullPointerException` em `isEmpty()`. O teste `deveRetornarVazioAoFormatarDataNula`, em `EnviarNotificacaoWorkerTest`, chama o método privado com `null` usando `ReflectionTestUtils.invokeMethod` e espera `""`:
 
-**Como eliminá-lo:** a verificação `dataPadraoIso == null` é código morto, e removê-la eliminaria o mutante. Isso não foi feito porque o trabalho exige manter o código-fonte original.
+```java
+@Test
+void deveRetornarVazioAoFormatarDataNula() {
+    String resultado = ReflectionTestUtils.invokeMethod(worker, "formatarDataParaBrasileiro", (Object) null);
+
+    assertThat(resultado).isEmpty();
+}
+```
+
+**Limitações desse teste:**
+
+- Testa uma entrada que não ocorre em produção.
+- Depende do nome e da assinatura de um método privado, então quebra se o método for renomeado, mesmo sem mudança de comportamento.
+
+**Alternativa sem reflexão:** a verificação `dataPadraoIso == null` é código morto, e removê-la eliminaria o mutante. Isso não foi feito porque o trabalho exige manter o código-fonte original.
 
 ## Testes
 
 | Módulo | Testes antes | Testes novos | Total |
 |---|---|---|---|
 | `engine` | 14 | 5 (`CorsConfigTest`: 4, `ApplicationTest`: 1) | 19 |
-| `worker` | 10 | 2 (`ExternalTaskConfigTest`: 1, `ApplicationWorkerTest`: 1) | 12 |
+| `worker` | 10 | 3 (`ExternalTaskConfigTest`: 1, `ApplicationWorkerTest`: 1, `EnviarNotificacaoWorkerTest`: 1) | 13 |
 
 ## Como reproduzir
 
